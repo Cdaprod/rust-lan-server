@@ -1,0 +1,36 @@
+services:
+  rust-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rust-lan-server
+    restart: unless-stopped
+
+    ports:
+      # Game traffic
+      - "28015:28015/udp"
+      - "28015:28015/tcp"
+
+      # RCON WebSocket
+      - "28016:28016/tcp"
+
+    environment:
+      SERVER_IDENTITY: "lan-main"
+      SERVER_NAME: "CDAProd LAN Rust"
+      SERVER_DESCRIPTION: "Private LAN Rust server"
+      SERVER_SEED: "8675309"
+      SERVER_WORLDSIZE: "3500"
+      SERVER_MAXPLAYERS: "20"
+      SERVER_PORT: "28015"
+      RCON_PORT: "28016"
+      RCON_PASSWORD: "change-this-lan-password"
+      SERVER_SAVE_INTERVAL: "300"
+
+    volumes:
+      - rust_server_data:/opt/rust-server
+
+    stdin_open: true
+    tty: true
+
+volumes:
+  rust_server_data:
